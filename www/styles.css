@@ -1,0 +1,908 @@
+/* =========================================================
+  KI MASTERLIST SHINY APP - GLOBAL STYLING
+=========================================================
+  This stylesheet defines the visual identity of the app.
+
+It controls:
+  - typography (fonts, headings, text)
+- layout (tabs, containers, panels)
+- form inputs
+- buttons
+- tables
+- scrollbars
+
+The style is based on fthe color palette:
+
+  Dark grey : #58595a
+  Accent red: #EE5859
+  Light red : #f5a6a7
+  White     : #FFFFFF
+
+  Fonts:
+  Primary: "Arial Nova"
+Fallback: Arial, sans-serif
+========================================================= */
+
+
+  /* =========================================================
+  GLOBAL PAGE SETTINGS
+=========================================================
+  Applies to the entire Shiny application.
+
+html, body:
+  - define background color
+- define default font and text color
+========================================================= */
+
+  html, body {
+    background-color: #FFFFFF;
+      color: #58595a;
+      font-family: "Arial Nova", Arial, sans-serif;
+  }
+
+
+/* =========================================================
+  MAIN SHINY CONTAINER
+=========================================================
+  container-fluid is the main layout container used by
+Shiny's fluidPage().
+
+   We remove left/right padding to make the interface
+   slightly wider and cleaner.
+========================================================= */
+
+.container-fluid {
+  background-color: #FFFFFF;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   =========================================================
+   Controls the visual hierarchy of headings and text.
+   These styles affect titles, tab headings, and text
+   throughout the app.
+========================================================= */
+
+
+/* Base typography applied to most UI elements */
+body, label, input, button, select {
+  color: #58595a;
+  font-family: "Arial Nova", Arial, sans-serif;
+  font-weight: 300;
+}
+
+
+/* Main application title */
+h1, .h1 {
+  color: #005A9C;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+
+/* Section titles */
+h2, .h2 {
+  color: #EE5859;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+
+/* Subsection titles */
+h3, .h3 {
+  color: #005A9C;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+/* Small titles used inside panels or cards */
+h4, .h4 {
+  color: #005A9C;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* Default paragraph and link styling */
+p, a {
+  color:  #58595a;
+  font-size: 14px;
+  font-family: "Arial Nova", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   SIDEBAR PANEL STYLING
+   =========================================================
+   In Shiny, sidebarPanel() is rendered as a "well".
+
+   This section gives the sidebar a darker background
+   and makes inputs more visible.
+========================================================= */
+
+.well {
+  background-color: #818589;
+  border: 2px solid #EE5859;
+  color: #818589;
+  border-radius: 6px;
+  opacity: 0.95;
+}
+
+
+/* Labels inside the sidebar */
+.well label,
+.well .control-label {
+  color: #FFFFFF;
+}
+
+
+/* Form label styling */
+.control-label {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   INPUT FIELD STYLING
+   =========================================================
+   Controls how text inputs, dropdowns, and number fields
+   appear throughout the application.
+========================================================= */
+
+
+/* Limit width of numeric inputs for better layout */
+input[type="number"] {
+  max-width: 80%;
+}
+
+
+/* Default Shiny form control styling */
+.form-control {
+  border-radius: 4px;
+  border: 1px solid #d9d9d9;
+  box-shadow: none;
+}
+
+
+/* Highlight input when focused */
+.form-control:focus {
+  border-color: #EE5859;
+  box-shadow: 0 0 0 0.15rem rgba(238, 88, 89, 0.2);
+}
+
+
+/* Styling for selectInput dropdown boxes */
+.selectize-input {
+  background: #f5a6a7;
+  color: #FFFFFF;
+  border: none;
+  font-size: 13px;
+}
+
+
+/* Dropdown menu options */
+.selectize-dropdown-content {
+  font-size: 13px;
+}
+
+
+/* Hover style for dropdown items */
+.selectize-dropdown-content .option:hover {
+  color: #EE5859;
+  background-color: #d94d4e;
+}
+
+
+/* =========================================================
+   BUTTON STYLING
+   =========================================================
+   Controls appearance of actionButton() and other buttons.
+========================================================= */
+
+.btn {
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+
+/* Default and primary button styling */
+.btn-default,
+.btn-primary {
+  background-color: #EE5859;
+  border-color: #EE5859;
+  color: #FFFFFF;
+}
+
+
+/* Hover effect for buttons */
+.btn-default:hover,
+.btn-primary:hover {
+  background-color: #d94d4e;
+  border-color: #d94d4e;
+  color: #FFFFFF;
+}
+
+
+/* =========================================================
+   TAB NAVIGATION
+   =========================================================
+   Styles the tabsetPanel() navigation bar.
+========================================================= */
+
+
+/* Default tab styling */
+.nav-tabs > li > a {
+  color: #58595a;
+  font-weight: 700;
+}
+
+
+/* Highlight active tab */
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:focus,
+.nav-tabs > li.active > a:hover {
+  color: #EE5859 !important;
+  border-bottom: 2px solid #EE5859 !important;
+}
+
+
+/* Padding inside tab content areas */
+.tab-pane {
+  padding: 15px;
+}
+
+
+/* =========================================================
+   CARD / PANEL COMPONENTS
+   =========================================================
+   These styles allow the creation of "cards"
+   similar to dashboard panels.
+
+   Useful for:
+   - summary metrics
+   - charts
+   - grouped outputs
+========================================================= */
+
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 6px;
+}
+
+
+/* Card title area */
+.card-header {
+  padding: 0.75rem 1rem;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: #777777;
+}
+
+
+/* Card content area */
+.card-body {
+  padding: 0.75rem;
+}
+
+
+/* =========================================================
+   DATA TABLE STYLING
+   =========================================================
+   Controls appearance of DT::datatable() outputs.
+========================================================= */
+
+
+/* Reduce font size slightly for large tables */
+.dataTables_wrapper {
+  font-size: 13px;
+}
+
+
+/* Table header styling */
+table.dataTable thead th {
+  color: #EE5859;
+  font-weight: 700;
+}
+
+
+/* Table cell alignment */
+table.dataTable tbody td {
+  vertical-align: top;
+}
+
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+   =========================================================
+   Only applies to WebKit browsers (Chrome, Edge, Safari).
+   Adds a subtle gradient scrollbar for aesthetic polish.
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+
+/* Scrollbar handle */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #58595a, #f5a6a7);
+  border-radius: 10px;
+}
+
+#clear_filter {
+  background-color: #EE5859;
+  color: white;
+  border: none;
+}
+
+#ml_row_count {
+  font-weight: bold;
+  font-size: 16px;
+  color: #EE5859;
+}
+
+
+/* =========================================================
+   Top scrollbar for wide DT tables
+   ========================================================= */
+
+.dt-top-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 16px;
+  margin-bottom: 4px;
+}
+
+.dt-top-scroll div {
+  height: 1px;
+}
+
+/* =========================================================
+   Fixed top navbar
+   =========================================================
+   Keeps the Shiny navbar visible while scrolling.
+   Because the navbar becomes fixed, we also add top padding
+   to the body so page content is not hidden underneath it.
+========================================================= */
+
+/* Fixed top navbar */
+.navbar.navbar-default,
+.navbar.navbar-inverse {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Push page content below fixed navbar */
+body {
+  padding-top: 70px;
+}
+
+#dynamic_plot_title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* =========================================================
+   FILTER PANELS
+   =========================================================
+   Light colored containers to visually separate the
+   filtering controls from the rest of the page.
+========================================================= */
+
+.filter-panel {
+  background-color: #f9f9f9;     /* light neutral background */
+  border: 2px solid #EE5859;     /* REACH red border */
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+/* Filter section titles */
+
+.filter-title {
+  font-weight: bold;
+  font-size: 18px;
+  color: #EE5859;
+  margin-bottom: 10px;
+}
+
+/* Secondary filter slightly lighter */
+
+/* Sidebar panel background */
+.filter-panel-secondary {
+  background-color: #f5d2d2;
+    border: 1px solid #EE5859;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+/* Labels (Select Country, checkboxes, etc.) */
+.filter-panel-secondary label {
+  color: #2C3E50;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Paragraph help text */
+.filter-panel-secondary p {
+  color: #566573;
+  font-size: 13px;
+}
+
+/* Dropdown box */
+.filter-panel-secondary .selectize-input {
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  border: 1px solid #EE5859;
+  color: #2C3E50;
+}
+
+/* Dropdown menu */
+.filter-panel-secondary .selectize-dropdown {
+  background-color: #f5d2d2;
+  color: #2C3E50;
+}
+
+/* Checkbox text */
+.filter-panel-secondary .checkbox {
+  color: #2C3E50;
+}
+
+/* Buttons */
+.filter-panel-secondary .btn {
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Make select inputs slightly nicer */
+
+.selectize-input {
+  border-radius: 4px !important;
+  border: 1px solid #ccc !important;
+}
+
+/* Highlight buttons slightly */
+
+.btn-default {
+  border-color: #EE5859;
+}
+
+.btn-default:hover {
+  background-color: #EE5859;
+  color: white;
+}
+
+
+#ki_history_row_count,
+#selected_ki_history_info {
+  font-weight: bold;
+  color: #EE5859;
+}
+
+
+
+/* Primary action button */
+.btn-ki {
+  background: linear-gradient(135deg, #007BFF, #0056b3);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.btn-ki:hover {
+  background: linear-gradient(135deg, #0056b3, #004494);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Click effect */
+.btn-ki:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+/* =========================================================
+   DOCUMENTATION PAGE
+   ========================================================= */
+
+.doc-hero {
+  background: linear-gradient(135deg, #fff5f5, #ffffff);
+  border: 1px solid #f5d2d2;
+  border-left: 6px solid #EE5859;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 10px;
+}
+
+.doc-hero h2 {
+  margin-bottom: 8px;
+}
+
+.doc-hero p {
+  margin-bottom: 0;
+  color: #58595a;
+}
+
+/* Main documentation sections */
+.doc-section {
+  background-color: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.doc-section-header {
+  border-bottom: 2px solid #f5a6a7;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+}
+
+.doc-section-header h3 {
+  margin: 0;
+  color: #EE5859;
+}
+
+/* Download cards */
+.download-card {
+  background-color: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-top: 4px solid #EE5859;
+  border-radius: 8px;
+  padding: 18px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.download-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.download-card-accent {
+  background: linear-gradient(180deg, #fff7f7 0%, #ffffff 100%);
+}
+
+.download-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #58595a;
+  margin-bottom: 10px;
+}
+
+.download-card p {
+  flex-grow: 1;
+  margin-bottom: 15px;
+  color: #000000;
+}
+
+.download-card-footer {
+  margin-top: auto;
+}
+
+/* Info box */
+.info-box {
+  background-color: #fff8f8;
+  border-left: 5px solid #0056b3;
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+
+.info-box code {
+  background-color: #f1f1f1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #58595a;
+}
+
+/* PDF viewer frame */
+.pdf-frame {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px #f7f7f7;
+}
+
+/* Improve download button appearance inside cards */
+.download-card .btn,
+.download-card .btn-default,
+.download-card .btn-primary {
+  width: 100%;
+  font-weight: 700;
+}
+
+/* Better spacing for nested lists in docs */
+.doc-section ul {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.doc-section li {
+  margin-bottom: 6px;
+}
+
+.about-row {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.about-box {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 180px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: 0.2s;
+  border-top: 4px solid #0056b3;
+}
+
+.about-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+
+h3 {
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.about-box-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.about-icon {
+  font-size: 50px;
+  color: #0056b3;
+  margin-bottom: 5px;
+}
+
+.about-box h4 {
+  font-weight: bold;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.home-hero {
+  height: calc(100vh - 70px);
+  min-height: calc(100vh - 70px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-image: url('home_bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.home-overlay {
+  min-height: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.40);
+  display: flex;
+  align-items: flex-start;
+}
+
+
+.home-hero {
+  position: relative;
+  height: calc(100vh - 70px);
+  min-height: calc(100vh - 70px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.home-hero::before {
+  content: "";
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('home_bg.jpg') center center / cover no-repeat;
+  z-index: -2;
+}
+
+.home-hero::after {
+  content: "";
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.40);
+  z-index: -1;
+}
+
+.home-overlay {
+  min-height: 100%;
+  display: flex;
+  align-items: flex-start;
+  background: transparent;
+}
+#main_navbar .tab-content,
+#main_navbar .tab-pane {
+  height: calc(100vh - 70px);
+}
+
+.home-box {
+  background: #f5f7fa;           /* like well */
+  border: 1px solid #d6dde5;
+  border-radius: 10px;
+  padding: 30px 35px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.home-title {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.home-subtitle {
+  text-align: center;
+  color: #4b5563;
+  margin-bottom: 15px;
+}
+
+.home-box .form-group,
+.home-box .shiny-input-container {
+  margin-bottom: 15px;
+}
+
+.home-box pre {
+  background-color: white;
+  border: 1px solid #dbe4ee;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.messages-box-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.messages-box-visible {
+  opacity: 1;
+}
+
+#messages_box {
+  min-height: 300px;
+  transition: opacity 0.2s ease;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+.home-box {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.home-hero {
+  height: 100vh;
+  margin-top: -70px;
+  padding-top: 90px;
+  background: url('home_bg.jpg') center center / cover no-repeat;
+}
+
+#go_to_about {
+  color: #EE5859;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#go_to_about:hover {
+  color: #d94d4e;
+}
+
+/* FORCE DARK NAVBAR */
+.navbar-default {
+  background-color: #1F2A36 !important;
+  border-color: #1F2A36 !important;
+}
+
+/* Title */
+.navbar-default .navbar-brand {
+  color: white !important;
+}
+
+/* Tabs text */
+.navbar-default .navbar-nav > li > a {
+  color: #E6E6E6 !important;
+}
+
+/* Hover */
+.navbar-default .navbar-nav > li > a:hover {
+  color: #EE5859 !important;
+  background-color: #2F3E4F  !important;
+}
+
+/* Active tab */
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  color: white !important;
+  background-color: #2F3E4F !important;
+}
+
+/* Navbar shadow */
+.navbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Right logo */
+.navbar-right-logo {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+}
+
+.floating-map-panel {
+  background:#f5d2d2;
+  border: 1px solid #EE5859;
+  padding: 15px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+  color: #2C3E50;
+}
+
+.floating-map-panel h4 {
+  color: #1A5276;
+  font-weight: 600;
+}
+
+.floating-map-panel label {
+  color: #2C3E50;
+  font-weight: 600;
+}
+
+.floating-map-panel p {
+  color: #566573;
+  font-size: 13px;
+}
+
+.floating-map-panel .selectize-input {
+  border-radius: 6px;
+  color: #566573;
+  border: 1px solid #CCD1D1;
+}
+
+#run_map {
+  background-color: #EE5859;
+  border-color: #EE5859;
+  color: white;
+}

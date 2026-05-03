@@ -1,0 +1,12 @@
+name: KI-network-manager-app
+title: KI-network-manager-app
+username: gian95
+account: gian95
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 16970432
+bundleId: 11940383
+url: https://geoluca-lab.shinyapps.io/KI-network-manager-app/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
