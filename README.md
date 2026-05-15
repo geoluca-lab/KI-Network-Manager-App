@@ -1,3 +1,7 @@
+Here the link to the app
+https://geoluca-lab.shinyapps.io/KI-network-manager-app/
+
+
 # KI Network Manager App
 
 A Shiny application to manage, update, explore, map, and export Key Informant databases.
